@@ -1,25 +1,25 @@
 [
-    {
-        "arguments": [
-            "/extra/gcc/gcc-11/bin/g++",
-            "-c",
-            "-x",
-            "c++",
-            "-O0",
-            "-g3",
-            "-std=c++20",
-            "-D_DEBUG",
-            "-fPIC",
-            "-o",
-            "Debug_unit/test2.o",
-            "-I/home/dpriedel/projects/cpp_like_py",
-            "-I/usr/local/include",
-            "-I/extra/boost/boost-1.79_gcc-11",
-            "test2.cpp",
-            "-march=native"
-        ],
-        "directory": "/home/dpriedel/projects/cpp_like_py",
-        "file": "/home/dpriedel/projects/cpp_like_py/test2.cpp",
-        "output": "/home/dpriedel/projects/cpp_like_py/Debug_unit/test2.o"
-    }
+  {
+    "arguments": [
+      "/extra/gcc/gcc-15/bin/g++",
+      "-c",
+      "-x",
+      "c++",
+      "-O0",
+      "-g3",
+      "-std=c++26",
+      "-D_DEBUG",
+      "-fPIC",
+      "-I/home/dpriedel/projects/cpp_like_py",
+      "-I/usr/local/include",
+      "-isystem/extra/boost/boost-1.88_gcc-15",
+      "-march=native",
+      "-o",
+      "Debug_unit/test2.o",
+      "test2.cpp"
+    ],
+    "directory": "/home/dpriedel/projects/cpp_like_py",
+    "file": "/home/dpriedel/projects/cpp_like_py/test2.cpp",
+    "output": "/home/dpriedel/projects/cpp_like_py/Debug_unit/test2.o"
+  }
 ]
