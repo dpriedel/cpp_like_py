@@ -420,6 +420,8 @@ protected:
 private:
     /* ====================  METHODS       ======================================= */
 
+    template <typename... Us> friend class py_list;
+
     /* ====================  DATA MEMBERS  ======================================= */
     pylist_t the_list_;
 
