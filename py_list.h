@@ -91,9 +91,11 @@ bool operator==(const std::variant<Ts...> &lhs, const std::variant<Us...> &rhs)
 //
 // using T = std::remove_cv_t<std::remove_reference_t<decltype(val)>>;
 
-template <typename... Ts> using new_types_set_ = typename mp11::mp_unique<mp11::mp_list<Ts...>>;
+template <typename... Ts>
+using new_types_set_ = typename mp11::mp_unique<mp11::mp_list<Ts...>>;
 
-template <typename... Ts> class py_list
+template <typename... Ts>
+class py_list
 {
 public:
     using value_type = std::variant<Ts...>;
@@ -103,7 +105,8 @@ public:
     py_list() = default; /* constructor */
     ~py_list() = default;
 
-    template <typename... Args> explicit py_list(Args... args) : the_list_{{args}...}
+    template <typename... Args>
+    explicit py_list(Args... args) : the_list_{{args}...}
     {
     } /* constructor */
     py_list(std::initializer_list<value_type> values) : the_list_{values}
@@ -123,7 +126,8 @@ public:
 
     py_list(py_list const volatile &rhs) = delete;
 
-    template <typename... Us> explicit py_list(const py_list<Us...> &rhs)
+    template <typename... Us>
+    explicit py_list(const py_list<Us...> &rhs)
     {
         // now, make sure the we have all the types the class we are copying from does.
         //
@@ -155,7 +159,8 @@ public:
         }
     }
 
-    template <typename... Us> friend class py_vector;
+    template <typename... Us>
+    friend class py_vector;
 
     /* ====================  ACCESSORS     ======================================= */
 
@@ -222,7 +227,8 @@ public:
         return result;
     }
 
-    template <typename Y> bool contains(const Y &item) const
+    template <typename Y>
+    bool contains(const Y &item) const
     {
         for (const auto &elem : the_list_)
         {
@@ -246,7 +252,8 @@ public:
     // this method will apply the supplied function to all list elements
     // of the specified type.
 
-    template <typename T, class F> void visit_all(F &func)
+    template <typename T, class F>
+    void visit_all(F &func)
     {
         using good_type = mp11::mp_contains<new_types_set_<Ts...>, T>;
         static_assert(std::is_same_v<good_type, mp11::mp_true>, "Type T must be in type signature of py_vector.");
@@ -287,7 +294,8 @@ public:
         return *this;
     }
 
-    template <typename T> py_list &append(const T &element)
+    template <typename T>
+    py_list &append(const T &element)
     {
         value_type e(std::in_place_type<T>, element);
         the_list_.push_back(e);
@@ -313,7 +321,8 @@ public:
         return *this;
     }
 
-    template <typename... Us> py_list &operator=(const py_list<Us...> &rhs)
+    template <typename... Us>
+    py_list &operator=(const py_list<Us...> &rhs)
     {
         if constexpr (std::is_same_v<
                           mp11::mp_size<mp11::mp_set_intersection<new_types_set_<Ts...>, new_types_set_<Us...>>>,
@@ -368,7 +377,8 @@ public:
         return *this;
     }
 
-    template <typename T> py_list &operator+=(const T &element)
+    template <typename T>
+    py_list &operator+=(const T &element)
     {
         value_type e{std::in_place_type<T>, element};
         the_list_.push_back(e);
@@ -390,7 +400,8 @@ public:
         return the_list_ == rhs.the_list_;
     }
 
-    template <typename... Us> bool operator==(const py_list<Us...> &rhs) const
+    template <typename... Us>
+    bool operator==(const py_list<Us...> &rhs) const
     {
         if constexpr (std::is_same_v<
                           mp11::mp_size<mp11::mp_set_intersection<new_types_set_<Ts...>, new_types_set_<Us...>>>,
@@ -420,7 +431,8 @@ protected:
 private:
     /* ====================  METHODS       ======================================= */
 
-    template <typename... Us> friend class py_list;
+    template <typename... Us>
+    friend class py_list;
 
     /* ====================  DATA MEMBERS  ======================================= */
     pylist_t the_list_;
