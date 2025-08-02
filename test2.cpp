@@ -109,10 +109,24 @@ TEST_F(Constructors, DISABLED_CopyCtorIncompatibleTypes)
     // need to comment out the code below so the program will compile.
     // even though test is dsabled, it still needs to compile.
     //
-    //    py_vector<std::string, int> like_a_list2{like_a_list};
-    //    like_a_list2.print_list(std::cout);
+    // py_list<std::string, int> like_a_list2{like_a_list};
+    // like_a_list2.print_list(std::cout);
     //
-    //    ASSERT_EQ((like_a_list2 == like_a_list), true);
+    // ASSERT_EQ((like_a_list2 == like_a_list), true);
+}
+
+TEST_F(Constructors, DISABLED_UsingReferenceTypeCausesFailure)
+{
+    py_list<int, float> like_a_list{3, 5, 3.4F};
+    like_a_list.print_list(std::cout);
+
+    // need to comment out the code below so the program will compile.
+    // even though test is dsabled, it still needs to compile.
+    //
+    // py_list<std::string, int, float, double &> like_a_list2{like_a_list};
+    // like_a_list2.print_list(std::cout);
+    //
+    // ASSERT_EQ((like_a_list2 == like_a_list), true);
 }
 
 class Operators : public Test
