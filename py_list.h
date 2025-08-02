@@ -1,7 +1,7 @@
 /*
  * =====================================================================================
  *
- *       Filename:  py_vector.h
+ *       Filename:  py_list.h
  *
  *    Description:  python-like list for C++17
  *
@@ -70,20 +70,23 @@ bool operator==(const std::variant<Ts...> &lhs, const std::variant<Us...> &rhs)
 
 // let's try some template metaprogramming using boost MP11.
 // we need to be able to tell whether or not type list B
-// is a proper subset of type list A so we know whether or not we
-// can safely do py_vector copy ctors, assigments and other operation when the
+// is a subset of type list A so we know whether or not we
+// can safely do py_list copy ctors, assigments and other operation when the
 // py_vectors differ in the types they can hold.
 
 // the approach chosen is to use set operations
 // if the intersection of type sets A and B equals type set B then
-// we know all the elements of the 'other' py_vector can be held by this py_vector.
+// we know all the elements of the 'other' py_list can be held by this py_list.
 
 /*
  * =====================================================================================
- *        Class:  py_vector
+ *        Class:  py_list
  *  Description:  provides a Python-like list class for C++
  * =====================================================================================
  */
+
+template <typename T>
+concept NonReference = !std::is_reference_v<T>;
 
 // from: http://filipjaniszewski.com/2017/01/27/c17-variants
 // comes this syntax which let's me construct a new variant of
@@ -155,12 +158,12 @@ public:
             // just use this to get a more understandable compile error if our type signatures at not compatible.
 
             static_assert(std::is_same_v<std::true_type, std::false_type>,
-                          "rhs py_vector type signature must be proper subset to copy construct.");
+                          "rhs py_list type signature must be subset to copy construct.");
         }
     }
 
     template <typename... Us>
-    friend class py_vector;
+    friend class py_list;
 
     /* ====================  ACCESSORS     ======================================= */
 
@@ -256,7 +259,7 @@ public:
     void visit_all(F &func)
     {
         using good_type = mp11::mp_contains<new_types_set_<Ts...>, T>;
-        static_assert(std::is_same_v<good_type, mp11::mp_true>, "Type T must be in type signature of py_vector.");
+        static_assert(std::is_same_v<good_type, mp11::mp_true>, "Type T must be in type signature of py_list.");
 
         auto apply_func([func](auto &elem) {
             // we the index here rather than type since we can have multiple
@@ -355,7 +358,7 @@ public:
             // just use this to get a more understandable compile error if our type signatures at not compatible.
 
             static_assert(std::is_same_v<std::true_type, std::false_type>,
-                          "rhs py_vector type signature must be proper subset to copy assign.");
+                          "rhs py_list type signature must be subset to copy assign.");
         }
     }
 
@@ -417,7 +420,7 @@ public:
             // just use this to get a more understandable compile error if our type signatures at not compatible.
 
             static_assert(std::is_same_v<std::true_type, std::false_type>,
-                          "rhs py_vector type signature must be proper subset to test equivalence.");
+                          "rhs py_list type signature must be subset to test equivalence.");
 
             return false;
         }
@@ -437,6 +440,6 @@ private:
     /* ====================  DATA MEMBERS  ======================================= */
     pylist_t the_list_;
 
-}; /* ----------  end of template class py_vector  ---------- */
+}; /* ----------  end of template class py_list  ---------- */
 
 #endif /* ----- #ifndef PY_VECTOR_INC  ----- */
